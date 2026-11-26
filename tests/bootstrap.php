@@ -50,7 +50,7 @@ function _manually_load_plugin() {
 		return $current_theme;
 	});
 
-	require __DIR__ . '/../.plugins/the-events-calendar/the-events-calendar.php';
+	require_once WP_PLUGIN_DIR . '/the-events-calendar/the-events-calendar.php';
 	require __DIR__ . '/../snow-monkey-the-events-calendar-support.php';
 }
 tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );

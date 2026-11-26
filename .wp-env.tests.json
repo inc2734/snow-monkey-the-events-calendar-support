@@ -2,7 +2,7 @@
 	"core": null,
 	"plugins": [
 		".",
-		"https://downloads.wordpress.org/plugin/the-events-calendar.6.8.1.zip"
+		"https://downloads.wordpress.org/plugin/the-events-calendar.6.18.5.zip"
 	],
 	"config": {
 		"WP_DEBUG": true

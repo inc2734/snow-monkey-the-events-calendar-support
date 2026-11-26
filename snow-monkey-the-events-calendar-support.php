@@ -7,7 +7,7 @@
  * Requires at least: 6.7
  * Requires PHP: 7.4
  * Requires Snow Monkey: 12.2.1
- * Requires The Events Calendar: 5.3.0
+ * Requires The Events Calendar: 6.18.5
  * Author: inc2734
  * Author URI: https://2inc.org
  *
@@ -60,7 +60,8 @@ class Bootstrap {
 		$data = get_file_data(
 			__FILE__,
 			array(
-				'RequiresSnowMonkey' => 'Requires Snow Monkey',
+				'RequiresSnowMonkey'        => 'Requires Snow Monkey',
+				'RequiresTheEventsCalendar' => 'Requires The Events Calendar',
 			)
 		);
 
@@ -109,28 +110,7 @@ class Bootstrap {
 			return;
 		}
 
-		$data = get_file_data(
-			__FILE__,
-			array(
-				'RequiresTheEventsCalendar' => 'Requires The Events Calendar',
-			)
-		);
-
-		$the_events_calendar = __DIR__ . '/../the-events-calendar/the-events-calendar.php';
-		if ( file_exists( $the_events_calendar ) ) {
-			$the_events_calendar_data = get_file_data(
-				__DIR__ . '/../the-events-calendar/the-events-calendar.php',
-				array(
-					'Version' => 'Version',
-				)
-			);
-		}
-
-		if (
-			isset( $data['RequiresTheEventsCalendar'] ) &&
-			isset( $the_events_calendar_data ) &&
-			version_compare( $the_events_calendar_data['Version'], $data['RequiresTheEventsCalendar'], '<' )
-		) {
+		if ( version_compare( \Tribe__Events__Main::VERSION, $data['RequiresTheEventsCalendar'], '<' ) ) {
 			add_action(
 				'admin_notices',
 				function () use ( $data ) {
@@ -154,6 +134,7 @@ class Bootstrap {
 					<?php
 				}
 			);
+			return;
 		}
 
 		add_action(

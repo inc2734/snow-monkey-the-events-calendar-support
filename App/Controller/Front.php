@@ -18,13 +18,6 @@ class Front {
 		add_filter( 'tribe_events_template_paths', array( $this, '_template_paths' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, '_wp_enqueue_scripts' ) );
 		add_filter( 'snow_monkey_breadcrumbs', array( $this, '_snow_monkey_breadcrumbs' ) );
-
-		add_action(
-			'tribe_tec_template_chooser',
-			function () {
-				add_filter( 'page_template', array( $this, '_page_template' ), 10000 );
-			}
-		);
 	}
 
 	/**
@@ -112,23 +105,5 @@ class Front {
 			}
 		}
 		return $items;
-	}
-
-	/**
-	 * Filters the path of the queried template by type.
-	 *
-	 * @param string $template Path to the template. See locate_template().
-	 * @return string
-	 */
-	public function _page_template( $template ) {
-		remove_filter( 'page_template', array( $this, '_page_template' ), 10000, 3 );
-
-		if ( \Tribe__Events__Main::POSTTYPE !== get_post_type() ) {
-			return $template;
-		}
-
-		return is_singular()
-			? SNOW_MONKEY_THE_EVENTS_CALENDAR_SUPPORT_PATH . '/templates/singular.php'
-			: SNOW_MONKEY_THE_EVENTS_CALENDAR_SUPPORT_PATH . '/templates/src/views/default-template.php';
 	}
 }

@@ -46,7 +46,7 @@
 		"test:lint:php": "npm run test:php:lint || (status=$?; npm run test:php:stop; exit $status)",
 		"test:lint": "run-s test:lint:*",
 		"test:prepare:theme": "npm --prefix .themes/snow-monkey ci && npm --prefix .themes/snow-monkey run packages && npm --prefix .themes/snow-monkey run css && npm --prefix .themes/snow-monkey run js && npm --prefix .themes/snow-monkey run img && npm --prefix .themes/snow-monkey run fonts",
-		"pretest:php:unit": "npm run test:php:start && npm run test-composer install -- --no-interaction && npm run test-composer install-theme && npm run test:prepare:theme && npm run test-composer install-plugin",
+		"pretest:php:unit": "npm run test:php:start && npm run test-composer install -- --no-interaction && npm run test-composer install-theme && npm run test:prepare:theme",
 		"test:php:unit": "wp-env run --config=.wp-env.tests.json --env-cwd=\"wp-content/plugins/snow-monkey-the-events-calendar-support\" wordpress vendor/bin/phpunit -c .phpunit.xml.dist --verbose",
 		"posttest:php:unit": "npm run test:php:stop",
 		"test:unit:php": "npm run test:php:unit || (status=$?; npm run test:php:stop; exit $status)",

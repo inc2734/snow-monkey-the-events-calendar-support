@@ -24,9 +24,9 @@ loading the theme. Each PHP check stops its test environment when it finishes.
 Use `WP_ENV_PORT` to select another port when 8889 is already in use.
 
 ## Setup
+
+The Events Calendar 6.18.5 以降が必要です。
+
 ### ダッシュボード → イベント → 設定 → ディスプレイ
 #### イベントテンプレート
 「標準イベントテンプレート」以外に設定。
-
-#### Use updated calendar designs
-有効化する。

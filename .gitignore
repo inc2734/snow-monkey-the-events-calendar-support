@@ -11,7 +11,6 @@ sql/
 .wp-env.override.json
 .wp-env.tests.override.json
 .themes/
-.plugins/*
-!.plugins/*.zip
+.plugins/
 /.export/*
 .phpunit.result.cache
