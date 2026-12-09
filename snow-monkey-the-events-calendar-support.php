@@ -2,11 +2,11 @@
 /**
  * Plugin name: Snow Monkey The Events Calendar Integrator
  * Description: With this plugin, Snow Monkey can use The Events Calendar plugin.
- * Version: 0.4.5
- * Tested up to: 6.7
+ * Version: 0.5.0
+ * Tested up to: 7.2
  * Requires at least: 6.7
  * Requires PHP: 7.4
- * Requires Snow Monkey: 12.2.1
+ * Requires Snow Monkey: 31.0.4
  * Requires The Events Calendar: 6.18.5
  * Author: inc2734
  * Author URI: https://2inc.org
